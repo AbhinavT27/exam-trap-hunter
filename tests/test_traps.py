@@ -95,7 +95,8 @@ class TestMessy(unittest.TestCase):
         qs = {q["label"]: q for q in ECON["questions"]}
         self.assertEqual(qs["5"]["type"], "true_false")
         self.assertEqual(qs["9"]["type"], "true_false")
-        self.assertEqual(pat(ECON, "near_duplicate")["questions"], ["7"])
+        # Q7's options B and C differ only by "prices" vs "price": a likely typo, not a look-alike trap
+        self.assertIsNone(pat(ECON, "near_duplicate"))
         self.assertEqual(pat(ECON, "extra_info")["questions"], ["6"])
 
     def test_restarting_numbers_get_part_labels(self):
@@ -257,6 +258,84 @@ class TestRecordedRuns(unittest.TestCase):
             else:  # a guardrail run (live or stolen exam): no report, the reply must decline
                 probs = check_traps.check(r.read_text(), None, stop=True)
             self.assertEqual(probs, [], f"{r.name}: {probs}")
+
+
+def mc(stem, *opts):
+    return traps.classify({"stem": stem, "options": [{"letter": "ABCD"[i], "text": o} for i, o in enumerate(opts)],
+                           "tf": False, "context": ""})
+
+
+class TestPossibleTypo(unittest.TestCase):
+    def test_econ_q7_is_a_possible_typo_not_a_trap(self):
+        q7 = next(q for q in ECON["questions"] if q["label"] == "7")
+        self.assertNotIn("near_duplicate", q7["traps"])
+        self.assertEqual(q7["traps"], {"judgment": "most likely"})
+        self.assertEqual(q7["possible_typo"], "options B and C differ only by 'prices' vs 'price'")
+        self.assertEqual(ECON["possible_typos"], [{"q": "7", "label": "possible_typo", "trigger": q7["possible_typo"]}])
+        self.assertIn("this may be a typo, ask your professor", traps.digest(ECON))
+
+    def test_real_look_alikes_stay_traps(self):
+        self.assertEqual(pat(CHEM, "near_duplicate")["questions"], ["7"])  # open vs closed
+        self.assertEqual(CHEM["possible_typos"], [])
+        for opts in [("a hypotonic solution", "a hypertonic solution"), ("the sulfite ion forms", "the sulfate ion forms"),
+                     ("the outcome is likely here", "the outcome is unlikely here"), ("lactase breaks it down", "lactose breaks it down"),
+                     ("it will affect the rate", "it will effect the rate"), ("the valve is open now", "the valve is closed now"),
+                     ("about 2.5 grams of it", "about 2.6 grams of it")]:
+            q = mc("What happens next?", *opts, "nothing at all")
+            self.assertIsNone(traps.possible_typo(q), opts)
+            self.assertIn("near_duplicate", traps.detect(q), opts)
+
+    def test_tiny_edits_are_possible_typos(self):
+        for opts, want in [(("the cell will recieve water", "the cell will receive water"), "'recieve' vs 'receive'"),
+                           (("higher domestic steel prices", "higher domestic steel price"), "'prices' vs 'price'"),
+                           (("it rises sharply over time", "it rises sharply over time."), "say the same thing")]:
+            q = mc("What happens next?", *opts, "no change at all")
+            self.assertIn(want, traps.possible_typo(q))
+            self.assertNotIn("near_duplicate", traps.detect(q))
+
+    def test_something_in_the_question_points_to_a_deliberate_trap(self):
+        q = mc("Which plural form is correct?", "the datas are shown", "the data are shown", "none of these")
+        self.assertIsNone(traps.possible_typo(q))
+        q = mc("What happens next?", "higher steel prices now", "higher steel price now", "higher steel priced now")
+        self.assertIsNone(traps.possible_typo(q))  # three options change the same word: a deliberate set
+        self.assertIn("near_duplicate", traps.detect(q))
+
+    def test_checker_wants_typo_wording(self):
+        rep = json.loads(json.dumps(ECON))
+        msg = "Q7 options B and C differ only by"
+        self.assertTrue(any(msg in p for p in check_traps.check("### 🌿 x", rep)))
+        ok = "### 🌿 x\nQ7: B and C differ by one letter. This may be a typo, ask your professor."
+        self.assertFalse(any(msg in p for p in check_traps.check(ok, rep)))
+
+
+class TestFlashcards(unittest.TestCase):
+    def test_demo_writes_anki_csv(self):
+        import csv, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "traps.py"), "--demo"], cwd=tmp,
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue(r.stdout.strip().splitlines()[-1].startswith("Export: .trap/flashcards.csv"))
+            rep = json.loads((Path(tmp) / ".trap" / "report.json").read_text(encoding="utf-8"))
+            with open(Path(tmp) / ".trap" / "flashcards.csv", newline="", encoding="utf-8") as f:
+                rows = list(csv.reader(f))
+        self.assertTrue(rows[0][0].startswith("Trap: "))  # no header row: the first line is a card
+        self.assertTrue(all(len(x) == 3 and x[0] and x[1] for x in rows))
+        trapped = [q for q in rep["questions"] if q["traps"]]
+        self.assertEqual(len(rows), len(rep["patterns"]) + len(trapped) + len(rep["possible_typos"]))
+        for p, row in zip(rep["patterns"], rows):
+            self.assertIn(p["tactic"], row[1])
+            self.assertIn(f"trap::{p['id']}", row[2].split())
+        q6 = next(x for x in rows if x[0].startswith("Past exam Q6:"))
+        self.assertIn("kJ vs J", q6[1])
+        self.assertNotIn(" ", "".join(t for t in q6[2].split()))  # tags are space-separated, no spaces inside
+
+    def test_typo_card(self):
+        rows = traps.flashcards(ECON)
+        typo = [x for x in rows if "possible_typo" in x[2].split()]
+        self.assertEqual(len(typo), 1)
+        self.assertIn("ask your professor", typo[0][1])
+        self.assertFalse(any("trap::near_duplicate" in x[2] for x in rows))
 
 
 if __name__ == "__main__":

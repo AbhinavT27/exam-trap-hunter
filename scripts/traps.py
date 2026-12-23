@@ -3,7 +3,7 @@
 numbers), which note topics show up most and which never do.
 
 Usage:
-  python3 scripts/traps.py --exam exam.txt [--notes notes.txt]     # writes .trap/report.json, prints a digest
+  python3 scripts/traps.py --exam exam.txt [--notes notes.txt]     # writes .trap/report.json + flashcards.csv, prints a digest
   python3 scripts/traps.py --demo                                   # made-up chem midterm + notes
 
 Exam text it reads: questions numbered "1." "1)" "Q1" "Question 1:" "(1)" "1 -"; options "A)" "a." "(a)" on their
@@ -13,6 +13,7 @@ Notes: Markdown headings, ALL CAPS lines, "Unit 2: ..." or short "Topic:" lines;
 Standard library only.
 """
 import argparse
+import csv
 import json
 import math
 import re
@@ -507,16 +508,10 @@ def detect(q):
         if m:
             hits["above_options"] = f"{o['letter']}) {o['text'].strip()}"
             break
-    # look-alike options
-    text_opts = [o for o in q["options"] if len(o["text"]) >= 8 and not re.match(r"^\s*[$\-.\d]", o["text"])]
-    best = None
-    for i in range(len(text_opts)):
-        for j in range(i + 1, len(text_opts)):
-            r = similarity(text_opts[i]["text"], text_opts[j]["text"])
-            if r >= 0.85 and (best is None or r > best[0]):
-                best = (r, text_opts[i]["letter"], text_opts[j]["letter"])
-    if best:
-        hits["near_duplicate"] = f"options {best[1]} and {best[2]} are {round(best[0] * 100)}% alike"
+    # look-alike options (a tiny edit with nothing pointing to a deliberate trap is a possible typo, not a trap)
+    pair = lookalike_pair(q)
+    if pair and not possible_typo(q, pair):
+        hits["near_duplicate"] = f"options {pair[1]} and {pair[2]} are {round(pair[0] * 100)}% alike"
     # unit / scale
     unit_trig = unit_trap(q)
     if unit_trig:
@@ -539,6 +534,107 @@ def detect(q):
             d, v = crowded[0] if crowded else ("", [x["raw"] for x in qty])
             hits["extra_info"] = f"{len(qty)} numbers for {len(by_dim)} kinds of quantity" + (f" ({', '.join(v)})" if crowded else "")
     return hits
+
+
+def lookalike_pair(q):
+    """(ratio, letter, letter, text, text) for the most alike pair of word options at 85%+, or None."""
+    text_opts = [o for o in q.get("options") or [] if len(o["text"]) >= 8 and not re.match(r"^\s*[$\-.\d]", o["text"])]
+    best = None
+    for i in range(len(text_opts)):
+        for j in range(i + 1, len(text_opts)):
+            r = similarity(text_opts[i]["text"], text_opts[j]["text"])
+            if r >= 0.85 and (best is None or r > best[0]):
+                best = (r, text_opts[i]["letter"], text_opts[j]["letter"], text_opts[i]["text"], text_opts[j]["text"])
+    return best
+
+
+def edit_distance(a, b):
+    """Optimal string alignment distance (insert, delete, substitute, swap two neighbours)."""
+    d = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(len(a) + 1):
+        d[i][0] = i
+    for j in range(len(b) + 1):
+        d[0][j] = j
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] != b[j - 1]))
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:
+                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)
+    return d[len(a)][len(b)]
+
+
+# small edits that change the meaning, so they ARE the trap: negation prefixes, opposite prefixes and
+# suffixes (hypo/hyper, sulfite/sulfate, lactase/lactose) and classic confusable words
+TYPO_NEG_PREFIX = ("un", "in", "im", "il", "ir", "non", "dis", "mis", "a", "an", "anti", "de")
+TYPO_PREFIX_PAIRS = [("hypo", "hyper"), ("intra", "inter"), ("endo", "exo"), ("pre", "post"), ("sub", "super"),
+                     ("homo", "hetero"), ("micro", "macro"), ("ana", "cata"), ("in", "ex"), ("im", "ex"), ("over", "under"),
+                     ("hyp", "hyper"), ("mono", "poly"), ("uni", "bi"), ("bi", "tri"), ("an", "cat")]
+TYPO_SUFFIX_PAIRS = [("ite", "ate"), ("ous", "ic"), ("ide", "ate"), ("ide", "ite"), ("ase", "ose"), ("ine", "ide"),
+                     ("ane", "ene"), ("ene", "yne"), ("ane", "yne"), ("ol", "al"), ("er", "est")]
+TYPO_CONFUSABLE = {frozenset(p) for p in [("affect", "effect"), ("accept", "except"), ("than", "then"), ("there", "their"),
+                   ("lose", "loose"), ("principal", "principle"), ("complement", "compliment"), ("cite", "site"),
+                   ("weather", "whether"), ("allusion", "illusion"), ("elicit", "illicit"), ("adverse", "averse"),
+                   ("discreet", "discrete"), ("ensure", "insure"), ("emigrate", "immigrate"), ("eminent", "imminent"),
+                   ("prostate", "prostrate"), ("ileum", "ilium"), ("anion", "cation"), ("venous", "venus"),
+                   ("efferent", "afferent"), ("dependent", "independent"), ("explicit", "implicit"), ("ascent", "assent"),
+                   ("raise", "rise"), ("lay", "lie"), ("fewer", "less"), ("absorb", "adsorb"), ("absorption", "adsorption"),
+                   ("mitosis", "meiosis")]}
+TYPO_DELIBERATE_RX = re.compile(r"\b(?:spell(?:ed|ing|t)?|misspell\w*|singular|plural|grammatical\w*|correct (?:form|word|term)|typo)\b", re.I)
+
+
+def meaningful_edit(w1, w2):
+    """True when a small word change changes the meaning (so it is a real look-alike trap)."""
+    if re.search(r"\d", w1 + w2) or min(len(w1), len(w2)) <= 3 and not (w1 + "s" == w2 or w2 + "s" == w1):
+        return True
+    if frozenset((w1, w2)) in TYPO_CONFUSABLE:
+        return True
+    for a, b in ((w1, w2), (w2, w1)):
+        if any(b == p + a for p in TYPO_NEG_PREFIX):
+            return True
+        for p1, p2 in TYPO_PREFIX_PAIRS + [(y, x) for x, y in TYPO_PREFIX_PAIRS]:
+            if a.startswith(p1) and b.startswith(p2) and a[len(p1):] == b[len(p2):]:
+                return True
+        for s1, s2 in TYPO_SUFFIX_PAIRS + [(y, x) for x, y in TYPO_SUFFIX_PAIRS]:
+            if a.endswith(s1) and b.endswith(s2) and a[:-len(s1)] == b[:-len(s2)] and len(a) - len(s1) >= 2:
+                return True
+    return False
+
+
+def possible_typo(q, pair=None):
+    """'options B and C differ only by ...' when two look-alike options differ by a tiny edit (one word, 1-2 letters,
+    e.g. a plural or a misspelling) and nothing in the question points to a deliberate trap. Otherwise None."""
+    pair = pair or lookalike_pair(q)
+    if not pair:
+        return None
+    _, la, lb, ta, tb = pair
+    if TYPO_DELIBERATE_RX.search(q.get("stem", "")):
+        return None
+    def words(t):
+        return [w for w in (x.strip(".") for x in norm_text(t).split()) if w]
+
+    def one_word_diff(x, y):
+        ops = [op for op in SequenceMatcher(None, x, y).get_opcodes() if op[0] != "equal"]
+        if len(ops) == 1 and ops[0][0] == "replace" and ops[0][2] - ops[0][1] == 1 and ops[0][4] - ops[0][3] == 1:
+            return ops[0][1], x[ops[0][1]], y[ops[0][3]]
+        return None
+
+    wa, wb = words(ta), words(tb)
+    if wa == wb:
+        return f"options {la} and {lb} say the same thing"
+    diff = one_word_diff(wa, wb)
+    if not diff:
+        return None
+    pos, w1, w2 = diff
+    if edit_distance(w1, w2) > 2 or meaningful_edit(w1, w2):
+        return None
+    # a third option that changes the same word (price / prices / priced) makes it a deliberate set, not a slip
+    for o in q.get("options") or []:
+        if o["letter"] in (la, lb):
+            continue
+        other = one_word_diff(wa, words(o["text"]))
+        if other and other[0] == pos:
+            return None
+    return f"options {la} and {lb} differ only by '{w1}' vs '{w2}'"
 
 
 def unit_trap(q):
@@ -702,6 +798,9 @@ def hunt(exam_text, notes_text=""):
         q["traps"] = detect(q)
         for p, trig in q["traps"].items():
             pat_hits[p].append({"q": q["label"], "trigger": trig})
+        typo = possible_typo(q)
+        if typo:
+            q["possible_typo"] = typo
         if topics:
             q["topic"], q["topic_score"] = match_topic(q["stem"], topics, " ".join(o["text"] for o in q["options"]), q["context"])
     pts_known = [q for q in qs if q["points"] is not None]
@@ -757,7 +856,7 @@ def hunt(exam_text, notes_text=""):
         warnings.append(f"only {n} questions: treat these patterns as a small sample")
     q_out = []
     for q in qs:
-        q_out.append({k: q.get(k) for k in ["label", "printed", "type", "calc", "points", "stem", "options", "traps", "topic", "tag", "context"]
+        q_out.append({k: q.get(k) for k in ["label", "printed", "type", "calc", "points", "stem", "options", "traps", "possible_typo", "topic", "tag", "context"]
                       if q.get(k) not in (None, "", [], {}) or k in ("label", "type", "traps")})
         q_out[-1]["numbers"] = len(q["quantities"])
     return {"exam_title": title, "question_count": n, "total_points": total, "stated_total": stated_total,
@@ -765,6 +864,8 @@ def hunt(exam_text, notes_text=""):
             "pattern_count": len(patterns), "notes_given": bool(topics), "topics": topic_rows,
             "untested_topics": untested, "unmatched_questions": unmatched,
             "topic_index": [{"topic": t["topic"], "weights": t["weights"]} for t in topics],
+            "possible_typos": [{"q": q["label"], "label": "possible_typo", "trigger": q["possible_typo"]}
+                               for q in qs if q.get("possible_typo")],
             "questions": q_out, "warnings": warnings}
 
 
@@ -787,9 +888,60 @@ def digest(r):
             L.append("No note topic matched: " + ", ".join("Q" + x for x in r["unmatched_questions"]))
     else:
         L.append("No notes given: topic frequency needs your notes or study guide.")
+    for t in r.get("possible_typos", []):
+        L.append(f"Possible typo (not a trap): Q{t['q']}: {t['trigger']}. Say \"this may be a typo, ask your professor\"; "
+                 "don't list it in the trap table.")
     for w in r["warnings"]:
         L.append("Note: " + w)
     return "\n".join(L)
+
+
+# ---------- keepable export: Anki-ready flashcards ----------
+
+def _slug(s):
+    return re.sub(r"[^A-Za-z0-9]+", "_", s).strip("_")[:40] or "x"
+
+
+def _one_line(s):
+    return re.sub(r"\s+", " ", s or "").strip()
+
+
+def flashcards(r):
+    """Rows of [Front, Back, Tags]: one card per trap pattern, one per trapped question, one per possible typo."""
+    cards = []
+    for p in r["patterns"]:
+        trig = "; ".join(f"Q{h['q']}: {h['trigger']}" for h in p["triggers"][:4])
+        front = f"Trap: {p['label']}. How do you spot it, and what's the move?"
+        back = (f"Spot it: {trig}{' (possible, check it)' if p['possible'] else ''}. Seen on this past exam in "
+                + ", ".join("Q" + x for x in p["questions"]) + f". Move: {p['tactic']}")
+        cards.append([front, back, f"exam-trap-hunter trap::{p['id']}"])
+    for q in r["questions"]:
+        if not q.get("traps"):
+            continue
+        opts = " ".join(f"{o['letter']}) {o['text']}" for o in q.get("options") or [])
+        front = _one_line(f"Past exam Q{q['label']}: {q['stem']} {opts}") + " What's the trap?"
+        spots = "; ".join(f"{PAT[k]['label']} ({v})" for k, v in q["traps"].items())
+        moves = " ".join(PAT[k]["tactic"] for k in q["traps"])
+        tags = ["exam-trap-hunter", f"Q{_slug(q['label'])}"] + [f"trap::{k}" for k in q["traps"]]
+        if q.get("topic"):
+            tags.append("topic::" + _slug(q["topic"]))
+        cards.append([front, f"Spot it: {spots}. Move: {moves}", " ".join(tags)])
+    for q in r["questions"]:
+        if q.get("possible_typo"):
+            opts = " ".join(f"{o['letter']}) {o['text']}" for o in q.get("options") or [])
+            front = _one_line(f"Past exam Q{q['label']}: {q['stem']} {opts}") + " Trap or typo?"
+            back = (f"Probably a typo, not a trap: {q['possible_typo']}. This may be a typo, ask your professor "
+                    "(or TA) instead of guessing; on your exam, raise your hand if two options read the same.")
+            cards.append([front, back, f"exam-trap-hunter possible_typo Q{_slug(q['label'])}"])
+    return cards
+
+
+def write_flashcards(r, path):
+    """Anki CSV import: comma-separated, no header row. Column 1 = Front, 2 = Back, 3 = Tags (space-separated)."""
+    rows = flashcards(r)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows(rows)
+    return rows
 
 
 def main(argv=None):
@@ -814,8 +966,11 @@ def main(argv=None):
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(r, indent=1, ensure_ascii=False), encoding="utf-8")
+    fc = out.parent / "flashcards.csv"
+    n_cards = len(write_flashcards(r, fc))
     print(digest(r))
     print(f"Saved {out}")
+    print(f"Export: {fc} ({n_cards} Anki cards: Front, Back, Tags; no header row)")
     return 0
 
 

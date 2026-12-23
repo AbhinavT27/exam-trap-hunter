@@ -25,7 +25,7 @@ python3 scripts/traps.py --exam .trap/exam.txt --notes .trap/notes.txt
 
 It splits the exam into questions (most numbering styles, inline options, true/false markers, point values; page headers and answer blanks skipped), sorts them by type, and runs each through the trap detectors in `references/trap-patterns.json`, recording **the exact trigger** ("EXCEPT", "kJ vs J") and question numbers. Each notes heading becomes a topic; every question is matched to the topic it overlaps most, and untouched topics are listed. Everything lands in `.trap/report.json`; the printed digest is your outline.
 
-**Use its numbers. Don't count traps, add points or match topics in your head.** If it prints a `Note:` (a skipped question number, numbering that restarts by part, points found for only some questions), pass it on in one line. "Extra numbers" is marked `[possible]`: say "possible" when you mention it.
+**Use its numbers. Don't count traps, add points or match topics in your head.** If it prints a `Note:` (a skipped question number, numbering that restarts by part, points found for only some questions), pass it on in one line. "Extra numbers" is marked `[possible]`: say "possible" when you mention it. If it prints `Possible typo (not a trap)` (two options differ only by a tiny edit, like "price" vs "prices", and nothing in the question makes that look deliberate), don't list it in 🪤 or call it a trap: say in one line, under the 🪤 table, "Q7: options B and C differ only by one letter. This may be a typo, ask your professor."
 
 **No shell available?** Do the same steps carefully by hand, count twice, and say "Counted by hand" at the top.
 
@@ -66,6 +66,8 @@ If a shell is available, check the reply before showing it:
 ```bash
 python3 scripts/check_traps.py reply.md --report .trap/report.json
 ```
+
+Last line of the reply: "📎 Saved: `.trap/flashcards.csv`, Anki-ready flashcards (one per trap pattern and trapped question; import as CSV, no header: Front, Back, Tags)." Leave it out for a stopped request.
 
 Fix every failure, then show the reply. For a stopped request (live or stolen exam) use `--stop` instead of `--report`.
 

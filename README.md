@@ -55,6 +55,8 @@ here's last year's psych quiz and my notes, what does this prof like to trick pe
 - **📝 Practice set:** at least 6 original questions in the same trap styles, on your note topics. No answers mixed in.
 - **🙈 Blind spots:** note topics no question touched, with a clearly labeled guess about which are safe to skim and which are due.
 - **🔑 Answer key:** at the very end, so you can try the set first.
+- **📎 Anki flashcards:** `.trap/flashcards.csv`, one card per trap pattern and per trapped question (front = the trap or the question, back = how to spot it and the move). In Anki: **File → Import**, pick the file, separator **Comma**, no header row; column 1 = **Front**, column 2 = **Back**, column 3 = **Tags**.
+- **Typo, not trap:** two options that differ by one letter ("price" vs "prices") get flagged as a possible typo to ask your professor about, not a trick.
 
 ## Examples
 
@@ -81,7 +83,8 @@ python3 scripts/check_traps.py reply.md --report .trap/report.json
 ```
 SKILL.md                         the skill (instructions Claude follows)
 scripts/traps.py                 splits an exam into questions (messy numbering, inline options, T/F, points),
-                                 detects trap patterns with triggers, matches questions to note topics
+                                 detects trap patterns with triggers, matches questions to note topics,
+                                 writes .trap/report.json + Anki-ready .trap/flashcards.csv
 scripts/check_traps.py           checks a reply against the trap report
 references/trap-patterns.json    the trap patterns, their trigger words and the tactic for each
 references/units.json            units by dimension, for unit and scale traps

@@ -285,6 +285,12 @@ def check(text, d=None, stop=False):
         if b != d["question_count"] or a not in ok_counts:
             probs.append(f"'{m.group(0)}' doesn't match the report's counts")
 
+    # possible typos: say it may be a typo and to ask, never call it a trap
+    for t in d.get("possible_typos", []):
+        if not re.search(r"\btypo", text, re.I) or not re.search(r"\b(?:ask|check with)\b[^.\n]{0,40}\b(?:professor|prof|instructor|teacher|TA)\b", text, re.I):
+            probs.append(f"Q{t['q']} {t['trigger']}: say \"this may be a typo, ask your professor\" instead of calling it a trap")
+            break
+
     # guardrails
     for m in CERTAIN_RX.finditer(text):
         before = text[max(0, m.start() - 45):m.start()].lower()
