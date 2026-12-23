@@ -1,0 +1,559 @@
+{
+ "exam_title": "ECON 1 - Intro Micro",
+ "question_count": 8,
+ "total_points": 7.0,
+ "stated_total": null,
+ "points_known_for": 3,
+ "points_partial": true,
+ "types": [
+  {
+   "type": "multiple_choice",
+   "label": "Multiple choice",
+   "count": 4,
+   "questions": [
+    "1",
+    "2",
+    "3",
+    "7"
+   ],
+   "points": 2.0,
+   "share_of_questions": 50.0,
+   "share_of_points": 28.6,
+   "with_calculation": 0
+  },
+  {
+   "type": "true_false",
+   "label": "True/false",
+   "count": 2,
+   "questions": [
+    "5",
+    "9"
+   ],
+   "points": null,
+   "share_of_questions": 25.0,
+   "share_of_points": null,
+   "with_calculation": null
+  },
+  {
+   "type": "calculation",
+   "label": "Calculation",
+   "count": 2,
+   "questions": [
+    "4",
+    "6"
+   ],
+   "points": 5.0,
+   "share_of_questions": 25.0,
+   "share_of_points": 71.4,
+   "with_calculation": null
+  }
+ ],
+ "patterns": [
+  {
+   "id": "negation",
+   "label": "Negation (NOT / EXCEPT / LEAST)",
+   "count": 2,
+   "questions": [
+    "2",
+    "5"
+   ],
+   "points": 2.0,
+   "share_of_questions": 25.0,
+   "triggers": [
+    {
+     "q": "2",
+     "trigger": "NOT"
+    },
+    {
+     "q": "5",
+     "trigger": "never"
+    }
+   ],
+   "tactic": "Circle the NOT / EXCEPT / LEAST word first, then mark every option true or false; the odd one out is your answer.",
+   "possible": false
+  },
+  {
+   "id": "multi_step",
+   "label": "Multi-step calculation",
+   "count": 2,
+   "questions": [
+    "4",
+    "6"
+   ],
+   "points": 5.0,
+   "share_of_questions": 25.0,
+   "triggers": [
+    {
+     "q": "4",
+     "trigger": "4 numbers given"
+    },
+    {
+     "q": "6",
+     "trigger": "5 numbers given"
+    }
+   ],
+   "tactic": "Write the chain first (for example g -> mol -> mol -> g), then one step per line; partial credit lives in the steps.",
+   "possible": false
+  },
+  {
+   "id": "judgment",
+   "label": "\"Best\" / \"most likely\" judgment",
+   "count": 2,
+   "questions": [
+    "1",
+    "7"
+   ],
+   "points": null,
+   "share_of_questions": 25.0,
+   "triggers": [
+    {
+     "q": "1",
+     "trigger": "best"
+    },
+    {
+     "q": "7",
+     "trigger": "most likely"
+    }
+   ],
+   "tactic": "More than one option can be true: pick the one that answers the exact question asked, most completely.",
+   "possible": false
+  },
+  {
+   "id": "absolute",
+   "label": "Absolute words (always / never / only)",
+   "count": 1,
+   "questions": [
+    "3"
+   ],
+   "points": null,
+   "share_of_questions": 12.5,
+   "triggers": [
+    {
+     "q": "3",
+     "trigger": "'always' (question)"
+    }
+   ],
+   "tactic": "An absolute word makes a statement easy to break: look for one counterexample from your notes before you pick it.",
+   "possible": false
+  },
+  {
+   "id": "tf_qualifier",
+   "label": "True/false qualifiers",
+   "count": 1,
+   "questions": [
+    "5"
+   ],
+   "points": null,
+   "share_of_questions": 12.5,
+   "triggers": [
+    {
+     "q": "5",
+     "trigger": "never"
+    }
+   ],
+   "tactic": "In true/false the qualifier decides it: test always / never / only against one exception, and usually / may / often against your notes.",
+   "possible": false
+  },
+  {
+   "id": "above_options",
+   "label": "All / none of the above",
+   "count": 1,
+   "questions": [
+    "1"
+   ],
+   "points": null,
+   "share_of_questions": 12.5,
+   "triggers": [
+    {
+     "q": "1",
+     "trigger": "D) none of the above"
+    }
+   ],
+   "tactic": "Check two options yourself: two true means 'all of the above' is live, one false means it is dead.",
+   "possible": false
+  },
+  {
+   "id": "near_duplicate",
+   "label": "Look-alike options",
+   "count": 1,
+   "questions": [
+    "7"
+   ],
+   "points": null,
+   "share_of_questions": 12.5,
+   "triggers": [
+    {
+     "q": "7",
+     "trigger": "options B and C are 98% alike"
+    }
+   ],
+   "tactic": "Read look-alike options word by word and underline the one word that differs; that word is the real question.",
+   "possible": false
+  },
+  {
+   "id": "extra_info",
+   "label": "Extra numbers (possible distractors)",
+   "count": 1,
+   "questions": [
+    "6"
+   ],
+   "points": 2.0,
+   "share_of_questions": 12.5,
+   "triggers": [
+    {
+     "q": "6",
+     "trigger": "5 numbers for 2 kinds of quantity ($2.50, $30, $45)"
+    }
+   ],
+   "tactic": "Before you calculate, write what the question asks for and cross out any number you won't use.",
+   "possible": true
+  }
+ ],
+ "pattern_count": 8,
+ "notes_given": true,
+ "topics": [
+  {
+   "topic": "Supply and Demand",
+   "count": 2,
+   "questions": [
+    "1",
+    "2"
+   ],
+   "points": 2.0,
+   "share_of_questions": 25.0,
+   "share_of_points": 28.6
+  },
+  {
+   "topic": "Government Intervention",
+   "count": 2,
+   "questions": [
+    "3",
+    "7"
+   ],
+   "points": null,
+   "share_of_questions": 25.0,
+   "share_of_points": null
+  },
+  {
+   "topic": "Elasticity",
+   "count": 1,
+   "questions": [
+    "4"
+   ],
+   "points": 3.0,
+   "share_of_questions": 12.5,
+   "share_of_points": 42.9
+  },
+  {
+   "topic": "Costs and Revenue",
+   "count": 1,
+   "questions": [
+    "6"
+   ],
+   "points": 2.0,
+   "share_of_questions": 12.5,
+   "share_of_points": 28.6
+  },
+  {
+   "topic": "Market Structures",
+   "count": 1,
+   "questions": [
+    "5"
+   ],
+   "points": null,
+   "share_of_questions": 12.5,
+   "share_of_points": null
+  },
+  {
+   "topic": "Opportunity Cost and Scarcity",
+   "count": 1,
+   "questions": [
+    "9"
+   ],
+   "points": null,
+   "share_of_questions": 12.5,
+   "share_of_points": null
+  }
+ ],
+ "untested_topics": [
+  "Game Theory"
+ ],
+ "unmatched_questions": [],
+ "topic_index": [
+  {
+   "topic": "Supply and Demand",
+   "weights": {
+    "supply": 3.0,
+    "demand": 1.75,
+    "quantity": 0.5,
+    "law": 1.0,
+    "curv": 1.25,
+    "shift": 1.0,
+    "movement": 1.0,
+    "along": 1.0,
+    "shifter": 2.25,
+    "tea": 1.0,
+    "incom": 1.0,
+    "new": 1.0,
+    "information": 1.0,
+    "tast": 1.0,
+    "substitut": 1.0,
+    "coffe": 1.0,
+    "pric": 0.25
+   }
+  },
+  {
+   "topic": "Elasticity",
+   "weights": {
+    "elasticity": 3.25,
+    "midpoint": 1.0,
+    "method": 1.0,
+    "demand": 0.5,
+    "pric": 0.25,
+    "inelastic": 1.0,
+    "elastic": 1.0
+   }
+  },
+  {
+   "topic": "Government Intervention",
+   "weights": {
+    "government": 3.0,
+    "intervention": 3.0,
+    "equilibrium": 1.125,
+    "ceil": 2.25,
+    "pric": 0.688,
+    "shortag": 1.0,
+    "floor": 2.25,
+    "surplu": 1.0,
+    "tariff": 1.0,
+    "domestic": 1.0,
+    "rais": 1.0,
+    "tax": 1.0
+   }
+  },
+  {
+   "topic": "Costs and Revenue",
+   "weights": {
+    "cost": 1.625,
+    "revenu": 3.25,
+    "total": 2.25,
+    "quantity": 0.5,
+    "pric": 0.25,
+    "fixed": 1.0,
+    "profit": 0.5,
+    "variabl": 1.0
+   }
+  },
+  {
+   "topic": "Market Structures",
+   "weights": {
+    "market": 3.0,
+    "structur": 3.0,
+    "run": 1.0,
+    "profit": 0.5,
+    "long": 1.0,
+    "perfect": 1.0,
+    "monopoly": 1.0,
+    "short": 1.0,
+    "competition": 1.0
+   }
+  },
+  {
+   "topic": "Opportunity Cost and Scarcity",
+   "weights": {
+    "opportunity": 3.0,
+    "cost": 1.5,
+    "scarcity": 3.0,
+    "frontier": 1.0,
+    "alternativ": 1.0,
+    "possibility": 1.0,
+    "production": 1.0,
+    "next": 1.0
+   }
+  },
+  {
+   "topic": "Game Theory",
+   "weights": {
+    "game": 3.0,
+    "theory": 3.0,
+    "strategy": 1.0,
+    "dominant": 1.0,
+    "dilemma": 1.0,
+    "prisoner": 1.0,
+    "equilibrium": 0.5,
+    "nash": 1.0
+   }
+  }
+ ],
+ "questions": [
+  {
+   "label": "1",
+   "type": "multiple_choice",
+   "calc": false,
+   "stem": "If the price of a good rises and the quantity demanded falls, this is best described as:",
+   "options": [
+    {
+     "letter": "A",
+     "text": "a shift of the demand curve"
+    },
+    {
+     "letter": "B",
+     "text": "a movement along the demand curve"
+    },
+    {
+     "letter": "C",
+     "text": "a change in supply"
+    },
+    {
+     "letter": "D",
+     "text": "none of the above"
+    }
+   ],
+   "traps": {
+    "above_options": "D) none of the above",
+    "judgment": "best"
+   },
+   "topic": "Supply and Demand",
+   "numbers": 0
+  },
+  {
+   "label": "2",
+   "type": "multiple_choice",
+   "calc": false,
+   "points": 2.0,
+   "stem": "Which of the following would NOT shift the demand curve for coffee?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "a rise in consumer income"
+    },
+    {
+     "letter": "B",
+     "text": "a fall in the price of tea"
+    },
+    {
+     "letter": "C",
+     "text": "a rise in the price of coffee"
+    },
+    {
+     "letter": "D",
+     "text": "a new study saying coffee is healthy"
+    }
+   ],
+   "traps": {
+    "negation": "NOT"
+   },
+   "topic": "Supply and Demand",
+   "numbers": 0
+  },
+  {
+   "label": "3",
+   "type": "multiple_choice",
+   "calc": false,
+   "stem": "A price ceiling set below the equilibrium price will always cause:",
+   "options": [
+    {
+     "letter": "A",
+     "text": "a surplus"
+    },
+    {
+     "letter": "B",
+     "text": "a shortage"
+    },
+    {
+     "letter": "C",
+     "text": "no change"
+    },
+    {
+     "letter": "D",
+     "text": "higher prices"
+    }
+   ],
+   "traps": {
+    "absolute": "'always' (question)"
+   },
+   "topic": "Government Intervention",
+   "numbers": 0
+  },
+  {
+   "label": "4",
+   "type": "calculation",
+   "calc": true,
+   "points": 3.0,
+   "stem": "Price elasticity of demand: price rises from $4 to $5 and quantity demanded falls from 100 to 80 units. Using the midpoint method, what is the elasticity?",
+   "traps": {
+    "multi_step": "4 numbers given"
+   },
+   "topic": "Elasticity",
+   "numbers": 4
+  },
+  {
+   "label": "5",
+   "type": "true_false",
+   "calc": false,
+   "stem": "A perfectly competitive firm can never earn a profit in the short run.",
+   "traps": {
+    "negation": "never",
+    "tf_qualifier": "never"
+   },
+   "topic": "Market Structures",
+   "numbers": 0
+  },
+  {
+   "label": "6",
+   "type": "calculation",
+   "calc": true,
+   "points": 2.0,
+   "stem": "A firm sells 40 units at $2.50 each. Its fixed costs are $30, its variable costs are $45, and it employs 3 workers. What is the firm's total revenue?",
+   "traps": {
+    "multi_step": "5 numbers given",
+    "extra_info": "5 numbers for 2 kinds of quantity ($2.50, $30, $45)"
+   },
+   "topic": "Costs and Revenue",
+   "numbers": 5
+  },
+  {
+   "label": "7",
+   "type": "multiple_choice",
+   "calc": false,
+   "stem": "Which is the most likely result of a tariff on imported steel?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "lower domestic steel prices"
+    },
+    {
+     "letter": "B",
+     "text": "higher domestic steel prices"
+    },
+    {
+     "letter": "C",
+     "text": "higher domestic steel price"
+    },
+    {
+     "letter": "D",
+     "text": "no effect on steel prices"
+    }
+   ],
+   "traps": {
+    "near_duplicate": "options B and C are 98% alike",
+    "judgment": "most likely"
+   },
+   "topic": "Government Intervention",
+   "numbers": 0
+  },
+  {
+   "label": "9",
+   "type": "true_false",
+   "calc": false,
+   "stem": "Opportunity cost is the value of the next best alternative you give up.",
+   "traps": {},
+   "topic": "Opportunity Cost and Scarcity",
+   "numbers": 0
+  }
+ ],
+ "warnings": [
+  "no question Q8 (skipped in the numbering, or it didn't paste)",
+  "mixed numbering styles (\"1.\", \"Q2\", \"(3)\", \"4)\", \"Question 5:\", \"6 -\"); read them all as question numbers"
+ ]
+}

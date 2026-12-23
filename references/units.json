@@ -1,0 +1,19 @@
+{
+  "_about": "Units by dimension. Keys are canonical symbols, values are the spellings that map to them. Two different canonical units of the same dimension in one question = unit trap. 'standalone' units also count when they appear without a number ('give the answer in kJ').",
+  "dimensions": {
+    "energy": {"J": ["J", "joule", "joules"], "kJ": ["kJ", "kilojoule", "kilojoules"], "MJ": ["MJ"], "cal": ["cal", "calorie", "calories"], "kcal": ["kcal", "Cal", "kilocalorie", "kilocalories"], "eV": ["eV"], "kWh": ["kWh", "kilowatt-hour", "kilowatt-hours"]},
+    "mass": {"g": ["g", "gram", "grams"], "kg": ["kg", "kilogram", "kilograms"], "mg": ["mg", "milligram", "milligrams"], "µg": ["µg", "ug", "microgram", "micrograms"], "lb": ["lb", "lbs", "pound", "pounds"]},
+    "volume": {"L": ["L", "liter", "liters", "litre", "litres"], "mL": ["mL", "ml", "milliliter", "milliliters", "millilitre", "millilitres"], "µL": ["µL", "uL"], "cm³": ["cm3", "cm³", "cc"], "m³": ["m3", "m³"], "gal": ["gal", "gallon", "gallons"]},
+    "time": {"s": ["s", "sec", "second", "seconds"], "ms": ["ms", "millisecond", "milliseconds"], "µs": ["µs", "us", "microsecond", "microseconds"], "ns": ["ns", "nanosecond", "nanoseconds"], "min": ["min", "mins", "minute", "minutes"], "h": ["h", "hr", "hrs", "hour", "hours"]},
+    "length": {"m": ["m", "meter", "meters", "metre", "metres"], "cm": ["cm", "centimeter", "centimeters"], "mm": ["mm", "millimeter", "millimeters"], "km": ["km", "kilometer", "kilometers"], "nm": ["nm", "nanometer", "nanometers"], "µm": ["µm", "um", "micrometer", "micrometers"], "ft": ["ft", "feet", "foot"], "mi": ["mi", "mile", "miles"]},
+    "temperature": {"°C": ["°C", "° C", "ºC", "degC", "celsius", "Celsius"], "°F": ["°F", "ºF", "fahrenheit", "Fahrenheit"], "K": ["K", "kelvin", "kelvins", "Kelvin"]},
+    "pressure": {"atm": ["atm"], "Pa": ["Pa", "pascal", "pascals"], "kPa": ["kPa"], "mmHg": ["mmHg", "mm Hg"], "torr": ["torr", "Torr"], "bar": ["bar"], "psi": ["psi"]},
+    "amount": {"mol": ["mol", "mole", "moles"], "mmol": ["mmol", "millimole", "millimoles"]},
+    "concentration": {"M": ["M", "molar"], "mM": ["mM", "millimolar"]},
+    "percent": {"%": ["%", "percent"]},
+    "data": {"B": ["B", "byte", "bytes"], "KB": ["KB", "kB", "kilobyte", "kilobytes"], "MB": ["MB", "megabyte", "megabytes"], "GB": ["GB", "gigabyte", "gigabytes"], "bit": ["bit", "bits"]}
+  },
+  "standalone": ["kJ", "kilojoule", "kilojoules", "joules", "calories", "kcal", "kg", "mg", "grams", "kilograms", "mL", "milliliters", "liters", "litres", "ms", "seconds", "minutes", "milliseconds", "hours", "atm", "kPa", "mmHg", "torr", "mol", "moles", "°C", "°F", "kelvin", "Kelvin", "celsius", "Celsius", "cm", "mm", "km", "nm", "meters", "MB", "GB", "KB", "bytes", "percent"],
+  "implies": {"M": ["volume", "L"], "mM": ["volume", "L"]},
+  "gas_words": ["gas", "balloon", "pressure", "volume", "charles", "boyle", "ideal gas", "helium", "piston"]
+}

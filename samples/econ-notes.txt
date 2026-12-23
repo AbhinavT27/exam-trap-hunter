@@ -1,0 +1,26 @@
+UNIT 1: SUPPLY AND DEMAND
+- law of demand, quantity demanded, demand curve
+- shift of the curve vs movement along the curve
+- demand shifters: income, price of substitutes (tea and coffee), tastes, new information
+
+UNIT 2 - ELASTICITY
+- price elasticity of demand, midpoint method
+- elastic vs inelastic
+
+GOVERNMENT INTERVENTION
+price ceiling below equilibrium -> shortage
+price floor -> surplus
+taxes and tariffs raise domestic prices
+
+COSTS AND REVENUE:
+total revenue = price x quantity
+fixed costs, variable costs, profit
+
+MARKET STRUCTURES
+perfect competition, monopoly, short run vs long run profit
+
+OPPORTUNITY COST AND SCARCITY
+- next best alternative given up, production possibilities frontier
+
+GAME THEORY
+- prisoner's dilemma, dominant strategy, Nash equilibrium

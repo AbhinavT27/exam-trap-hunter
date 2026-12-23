@@ -1,0 +1,1219 @@
+{
+ "exam_title": "CHEM 1A Practice Midterm 1",
+ "question_count": 20,
+ "total_points": 75.0,
+ "stated_total": 75.0,
+ "points_known_for": 20,
+ "points_partial": false,
+ "types": [
+  {
+   "type": "multiple_choice",
+   "label": "Multiple choice",
+   "count": 14,
+   "questions": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "points": 42.0,
+   "share_of_questions": 70.0,
+   "share_of_points": 56.0,
+   "with_calculation": 5
+  },
+  {
+   "type": "calculation",
+   "label": "Calculation",
+   "count": 6,
+   "questions": [
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "points": 33.0,
+   "share_of_questions": 30.0,
+   "share_of_points": 44.0,
+   "with_calculation": null
+  }
+ ],
+ "patterns": [
+  {
+   "id": "unit_scale",
+   "label": "Unit / scale trap",
+   "count": 8,
+   "questions": [
+    "3",
+    "6",
+    "8",
+    "10",
+    "14",
+    "18",
+    "19",
+    "20"
+   ],
+   "points": 31.0,
+   "share_of_questions": 40.0,
+   "triggers": [
+    {
+     "q": "3",
+     "trigger": "options differ by a power of ten (2.00 mol vs 20.0 mol)"
+    },
+    {
+     "q": "6",
+     "trigger": "kJ vs J"
+    },
+    {
+     "q": "8",
+     "trigger": "mL vs L"
+    },
+    {
+     "q": "10",
+     "trigger": "percent vs decimal (40% vs 0.4)"
+    },
+    {
+     "q": "14",
+     "trigger": "mL vs M (mol per L)"
+    },
+    {
+     "q": "18",
+     "trigger": "°C given, gas laws need kelvin"
+    },
+    {
+     "q": "19",
+     "trigger": "ms vs s vs min"
+    },
+    {
+     "q": "20",
+     "trigger": "percent vs decimal"
+    }
+   ],
+   "tactic": "Write the unit next to every number and convert everything to one unit before you calculate; options that differ by a power of ten are bait.",
+   "possible": false
+  },
+  {
+   "id": "multi_step",
+   "label": "Multi-step calculation",
+   "count": 6,
+   "questions": [
+    "8",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19"
+   ],
+   "points": 31.0,
+   "share_of_questions": 30.0,
+   "triggers": [
+    {
+     "q": "8",
+     "trigger": "3 numbers given"
+    },
+    {
+     "q": "15",
+     "trigger": "3 numbers given"
+    },
+    {
+     "q": "16",
+     "trigger": "2 numbers given, 'limiting'"
+    },
+    {
+     "q": "17",
+     "trigger": "6 numbers given"
+    },
+    {
+     "q": "18",
+     "trigger": "3 numbers given"
+    },
+    {
+     "q": "19",
+     "trigger": "1 numbers given, 'then'"
+    }
+   ],
+   "tactic": "Write the chain first (for example g -> mol -> mol -> g), then one step per line; partial credit lives in the steps.",
+   "possible": false
+  },
+  {
+   "id": "negation",
+   "label": "Negation (NOT / EXCEPT / LEAST)",
+   "count": 4,
+   "questions": [
+    "1",
+    "2",
+    "5",
+    "9"
+   ],
+   "points": 12.0,
+   "share_of_questions": 20.0,
+   "triggers": [
+    {
+     "q": "1",
+     "trigger": "NOT"
+    },
+    {
+     "q": "2",
+     "trigger": "EXCEPT"
+    },
+    {
+     "q": "5",
+     "trigger": "LEAST"
+    },
+    {
+     "q": "9",
+     "trigger": "NOT"
+    }
+   ],
+   "tactic": "Circle the NOT / EXCEPT / LEAST word first, then mark every option true or false; the odd one out is your answer.",
+   "possible": false
+  },
+  {
+   "id": "above_options",
+   "label": "All / none of the above",
+   "count": 3,
+   "questions": [
+    "4",
+    "8",
+    "13"
+   ],
+   "points": 9.0,
+   "share_of_questions": 15.0,
+   "triggers": [
+    {
+     "q": "4",
+     "trigger": "D) All of the above"
+    },
+    {
+     "q": "8",
+     "trigger": "D) Both A and B"
+    },
+    {
+     "q": "13",
+     "trigger": "D) None of the above"
+    }
+   ],
+   "tactic": "Check two options yourself: two true means 'all of the above' is live, one false means it is dead.",
+   "possible": false
+  },
+  {
+   "id": "absolute",
+   "label": "Absolute words (always / never / only)",
+   "count": 2,
+   "questions": [
+    "4",
+    "7"
+   ],
+   "points": 6.0,
+   "share_of_questions": 10.0,
+   "triggers": [
+    {
+     "q": "4",
+     "trigger": "'always' (option A), 'never' (option C)"
+    },
+    {
+     "q": "7",
+     "trigger": "'completely' (option D)"
+    }
+   ],
+   "tactic": "An absolute word makes a statement easy to break: look for one counterexample from your notes before you pick it.",
+   "possible": false
+  },
+  {
+   "id": "judgment",
+   "label": "\"Best\" / \"most likely\" judgment",
+   "count": 2,
+   "questions": [
+    "7",
+    "12"
+   ],
+   "points": 6.0,
+   "share_of_questions": 10.0,
+   "triggers": [
+    {
+     "q": "7",
+     "trigger": "BEST"
+    },
+    {
+     "q": "12",
+     "trigger": "most likely"
+    }
+   ],
+   "tactic": "More than one option can be true: pick the one that answers the exact question asked, most completely.",
+   "possible": false
+  },
+  {
+   "id": "double_negative",
+   "label": "Double negative",
+   "count": 1,
+   "questions": [
+    "9"
+   ],
+   "points": 3.0,
+   "share_of_questions": 5.0,
+   "triggers": [
+    {
+     "q": "9",
+     "trigger": "NOT in the question + 'not' in option C"
+    }
+   ],
+   "tactic": "Cross out both negatives and reread it as one plain positive sentence before you answer.",
+   "possible": false
+  },
+  {
+   "id": "near_duplicate",
+   "label": "Look-alike options",
+   "count": 1,
+   "questions": [
+    "7"
+   ],
+   "points": 3.0,
+   "share_of_questions": 5.0,
+   "triggers": [
+    {
+     "q": "7",
+     "trigger": "options A and B are 96% alike"
+    }
+   ],
+   "tactic": "Read look-alike options word by word and underline the one word that differs; that word is the real question.",
+   "possible": false
+  },
+  {
+   "id": "extra_info",
+   "label": "Extra numbers (possible distractors)",
+   "count": 1,
+   "questions": [
+    "17"
+   ],
+   "points": 5.0,
+   "share_of_questions": 5.0,
+   "triggers": [
+    {
+     "q": "17",
+     "trigger": "6 numbers for 3 kinds of quantity (20.0 °C, 45.0 °C, 22 °C)"
+    }
+   ],
+   "tactic": "Before you calculate, write what the question asks for and cross out any number you won't use.",
+   "possible": true
+  }
+ ],
+ "pattern_count": 9,
+ "notes_given": true,
+ "topics": [
+  {
+   "topic": "Thermochemistry",
+   "count": 4,
+   "questions": [
+    "1",
+    "6",
+    "9",
+    "17"
+   ],
+   "points": 14.0,
+   "share_of_questions": 20.0,
+   "share_of_points": 18.7
+  },
+  {
+   "topic": "Limiting reagent and percent yield",
+   "count": 2,
+   "questions": [
+    "16",
+    "20"
+   ],
+   "points": 11.0,
+   "share_of_questions": 10.0,
+   "share_of_points": 14.7
+  },
+  {
+   "topic": "Gas laws",
+   "count": 2,
+   "questions": [
+    "8",
+    "18"
+   ],
+   "points": 8.0,
+   "share_of_questions": 10.0,
+   "share_of_points": 10.7
+  },
+  {
+   "topic": "Periodic trends",
+   "count": 2,
+   "questions": [
+    "2",
+    "5"
+   ],
+   "points": 6.0,
+   "share_of_questions": 10.0,
+   "share_of_points": 8.0
+  },
+  {
+   "topic": "Moles and molar mass",
+   "count": 2,
+   "questions": [
+    "3",
+    "10"
+   ],
+   "points": 6.0,
+   "share_of_questions": 10.0,
+   "share_of_points": 8.0
+  },
+  {
+   "topic": "Stoichiometry",
+   "count": 1,
+   "questions": [
+    "15"
+   ],
+   "points": 6.0,
+   "share_of_questions": 5.0,
+   "share_of_points": 8.0
+  },
+  {
+   "topic": "Unit conversions and sig figs",
+   "count": 1,
+   "questions": [
+    "19"
+   ],
+   "points": 6.0,
+   "share_of_questions": 5.0,
+   "share_of_points": 8.0
+  },
+  {
+   "topic": "Atomic structure",
+   "count": 1,
+   "questions": [
+    "4"
+   ],
+   "points": 3.0,
+   "share_of_questions": 5.0,
+   "share_of_points": 4.0
+  },
+  {
+   "topic": "Chemical bonding",
+   "count": 1,
+   "questions": [
+    "12"
+   ],
+   "points": 3.0,
+   "share_of_questions": 5.0,
+   "share_of_points": 4.0
+  },
+  {
+   "topic": "Intermolecular forces",
+   "count": 1,
+   "questions": [
+    "7"
+   ],
+   "points": 3.0,
+   "share_of_questions": 5.0,
+   "share_of_points": 4.0
+  },
+  {
+   "topic": "Solutions and molarity",
+   "count": 1,
+   "questions": [
+    "14"
+   ],
+   "points": 3.0,
+   "share_of_questions": 5.0,
+   "share_of_points": 4.0
+  },
+  {
+   "topic": "Acids and bases",
+   "count": 1,
+   "questions": [
+    "11"
+   ],
+   "points": 3.0,
+   "share_of_questions": 5.0,
+   "share_of_points": 4.0
+  },
+  {
+   "topic": "Physical vs chemical changes",
+   "count": 1,
+   "questions": [
+    "13"
+   ],
+   "points": 3.0,
+   "share_of_questions": 5.0,
+   "share_of_points": 4.0
+  }
+ ],
+ "untested_topics": [
+  "Nuclear chemistry",
+  "Reaction kinetics"
+ ],
+ "unmatched_questions": [],
+ "topic_index": [
+  {
+   "topic": "Atomic structure",
+   "weights": {
+    "atomic": 1.625,
+    "structur": 3.0,
+    "neutron": 2.75,
+    "electron": 1.125,
+    "number": 2.5,
+    "proton": 2.75,
+    "mass": 1.125,
+    "isotop": 2.25
+   }
+  },
+  {
+   "topic": "Periodic trends",
+   "weights": {
+    "periodic": 3.0,
+    "trend": 3.0,
+    "increas": 1.0,
+    "right": 1.0,
+    "electronegativity": 1.0,
+    "lowest": 1.0,
+    "highest": 1.0,
+    "atomic": 0.5,
+    "ionization": 1.0,
+    "energy": 0.333,
+    "radiu": 1.0,
+    "group": 2.25,
+    "gase": 1.0,
+    "alkali": 1.0,
+    "metal": 0.5,
+    "nobl": 1.0,
+    "halogen": 1.0
+   }
+  },
+  {
+   "topic": "Chemical bonding",
+   "weights": {
+    "chemical": 1.5,
+    "bond": 1.75,
+    "ionic": 2.25,
+    "give": 1.0,
+    "sodium": 1.0,
+    "nonmetal": 1.0,
+    "metal": 0.5,
+    "electron": 0.625,
+    "chlorin": 1.0,
+    "covalent": 2.25,
+    "shar": 1.0,
+    "nonpolar": 1.0,
+    "polar": 1.0
+   }
+  },
+  {
+   "topic": "Intermolecular forces",
+   "weights": {
+    "intermolecular": 3.0,
+    "forc": 3.0,
+    "hydrogen": 0.625,
+    "dispersion": 1.0,
+    "london": 1.0,
+    "bond": 0.625,
+    "dipol": 1.0,
+    "ice": 2.25,
+    "less": 2.25,
+    "liquid": 2.25,
+    "water": 0.75,
+    "dens": 2.25,
+    "lattic": 1.0,
+    "open": 1.0
+   }
+  },
+  {
+   "topic": "Moles and molar mass",
+   "weights": {
+    "mole": 1.75,
+    "molar": 3.25,
+    "mass": 1.75,
+    "particl": 1.0,
+    "avogadro": 1.0,
+    "gram": 1.125,
+    "mol": 1.125,
+    "divid": 1.0,
+    "composition": 1.0,
+    "percent": 0.5
+   }
+  },
+  {
+   "topic": "Stoichiometry",
+   "weights": {
+    "stoichiometry": 3.0,
+    "balanc": 1.0,
+    "ratio": 1.0,
+    "coefficient": 1.0,
+    "equation": 1.0,
+    "mole": 0.625,
+    "gram": 1.125,
+    "produc": 1.0,
+    "product": 1.0,
+    "combustion": 2.25,
+    "ch4": 1.0,
+    "burn": 0.5,
+    "co2": 1.0,
+    "water": 0.333,
+    "methan": 1.0,
+    "oxygen": 1.0,
+    "make": 1.0
+   }
+  },
+  {
+   "topic": "Limiting reagent and percent yield",
+   "weights": {
+    "limit": 3.5,
+    "reagent": 3.0,
+    "percent": 1.625,
+    "yield": 3.5,
+    "reactant": 1.25,
+    "out": 1.0,
+    "run": 1.0,
+    "excess": 1.0,
+    "first": 1.0,
+    "theoretical": 1.25,
+    "actual": 1.0
+   }
+  },
+  {
+   "topic": "Gas laws",
+   "weights": {
+    "gas": 3.25,
+    "law": 3.5,
+    "boyl": 2.25,
+    "p2v2": 1.0,
+    "p1v1": 1.0,
+    "pressur": 1.0,
+    "volum": 1.25,
+    "charl": 2.25,
+    "must": 1.0,
+    "temperatur": 1.0,
+    "kelvin": 1.0,
+    "ideal": 2.25,
+    "nrt": 1.0
+   }
+  },
+  {
+   "topic": "Thermochemistry",
+   "weights": {
+    "thermochemistry": 3.0,
+    "heat": 2.75,
+    "unit": 1.125,
+    "energy": 0.75,
+    "kj": 1.0,
+    "joul": 1.0,
+    "calori": 1.0,
+    "specific": 1.0,
+    "delta": 1.0,
+    "water": 0.333,
+    "exothermic": 1.0,
+    "releas": 1.0,
+    "absorb": 1.0,
+    "negativ": 1.0,
+    "enthalpy": 1.0,
+    "endothermic": 1.0
+   }
+  },
+  {
+   "topic": "Solutions and molarity",
+   "weights": {
+    "solution": 3.25,
+    "molarity": 3.25,
+    "solut": 1.0,
+    "mol": 0.5,
+    "dilution": 2.25,
+    "m1v1": 2.25,
+    "m2v2": 1.0
+   }
+  },
+  {
+   "topic": "Acids and bases",
+   "weights": {
+    "acid": 3.25,
+    "base": 3.0,
+    "lower": 1.125,
+    "scal": 2.25,
+    "ph": 2.5,
+    "hydrogen": 0.5,
+    "ion": 1.0,
+    "neutral": 1.0,
+    "weak": 1.0,
+    "strong": 1.0
+   }
+  },
+  {
+   "topic": "Physical vs chemical changes",
+   "weights": {
+    "physical": 3.25,
+    "chemical": 1.625,
+    "chang": 3.0,
+    "boil": 1.0,
+    "melt": 1.0,
+    "dissolv": 1.0,
+    "new": 1.0,
+    "burn": 0.5,
+    "substanc": 1.0,
+    "form": 1.0,
+    "rust": 1.0
+   }
+  },
+  {
+   "topic": "Unit conversions and sig figs",
+   "weights": {
+    "unit": 1.5,
+    "conversion": 3.0,
+    "sig": 3.0,
+    "fig": 3.0,
+    "prefix": 1.0,
+    "metric": 1.0,
+    "kilo": 1.0,
+    "dimensional": 1.0,
+    "milli": 1.0,
+    "analysi": 1.0,
+    "convert": 1.0,
+    "minut": 1.0,
+    "second": 1.0,
+    "figur": 1.0,
+    "calculation": 1.0,
+    "significant": 1.0
+   }
+  },
+  {
+   "topic": "Nuclear chemistry",
+   "weights": {
+    "nuclear": 3.0,
+    "chemistry": 3.0,
+    "beta": 1.0,
+    "alpha": 1.0,
+    "decay": 1.0,
+    "gamma": 1.0,
+    "ray": 1.0,
+    "half": 1.0,
+    "life": 1.0,
+    "fission": 1.0,
+    "fusion": 1.0
+   }
+  },
+  {
+   "topic": "Reaction kinetics",
+   "weights": {
+    "reaction": 3.25,
+    "kinetic": 3.0,
+    "rate": 1.0,
+    "activation": 1.25,
+    "energy": 0.417,
+    "catalyst": 1.0,
+    "lower": 0.5,
+    "collision": 1.0,
+    "theory": 1.0
+   }
+  }
+ ],
+ "questions": [
+  {
+   "label": "1",
+   "type": "multiple_choice",
+   "calc": false,
+   "points": 3.0,
+   "stem": "Which of the following is NOT a unit of energy?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "joule"
+    },
+    {
+     "letter": "B",
+     "text": "calorie"
+    },
+    {
+     "letter": "C",
+     "text": "pascal"
+    },
+    {
+     "letter": "D",
+     "text": "kilowatt-hour"
+    }
+   ],
+   "traps": {
+    "negation": "NOT"
+   },
+   "topic": "Thermochemistry",
+   "numbers": 0
+  },
+  {
+   "label": "2",
+   "type": "multiple_choice",
+   "calc": false,
+   "points": 3.0,
+   "stem": "All of the following elements are halogens EXCEPT:",
+   "options": [
+    {
+     "letter": "A",
+     "text": "fluorine"
+    },
+    {
+     "letter": "B",
+     "text": "chlorine"
+    },
+    {
+     "letter": "C",
+     "text": "argon"
+    },
+    {
+     "letter": "D",
+     "text": "iodine"
+    }
+   ],
+   "traps": {
+    "negation": "EXCEPT"
+   },
+   "topic": "Periodic trends",
+   "numbers": 0
+  },
+  {
+   "label": "3",
+   "type": "multiple_choice",
+   "calc": true,
+   "points": 3.0,
+   "stem": "How many moles are in 36.0 g of water (molar mass 18.0 g/mol)?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "0.500 mol"
+    },
+    {
+     "letter": "B",
+     "text": "2.00 mol"
+    },
+    {
+     "letter": "C",
+     "text": "20.0 mol"
+    },
+    {
+     "letter": "D",
+     "text": "648 mol"
+    }
+   ],
+   "traps": {
+    "unit_scale": "options differ by a power of ten (2.00 mol vs 20.0 mol)"
+   },
+   "topic": "Moles and molar mass",
+   "numbers": 2
+  },
+  {
+   "label": "4",
+   "type": "multiple_choice",
+   "calc": false,
+   "points": 3.0,
+   "stem": "Which statement about isotopes is correct?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Isotopes always have the same mass number."
+    },
+    {
+     "letter": "B",
+     "text": "Isotopes have the same number of protons but different numbers of neutrons."
+    },
+    {
+     "letter": "C",
+     "text": "Isotopes never occur naturally."
+    },
+    {
+     "letter": "D",
+     "text": "All of the above"
+    }
+   ],
+   "traps": {
+    "absolute": "'always' (option A), 'never' (option C)",
+    "above_options": "D) All of the above"
+   },
+   "topic": "Atomic structure",
+   "numbers": 0
+  },
+  {
+   "label": "5",
+   "type": "multiple_choice",
+   "calc": false,
+   "points": 3.0,
+   "stem": "Which of the following atoms has the LEAST electronegativity?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "F"
+    },
+    {
+     "letter": "B",
+     "text": "O"
+    },
+    {
+     "letter": "C",
+     "text": "N"
+    },
+    {
+     "letter": "D",
+     "text": "Cs"
+    }
+   ],
+   "traps": {
+    "negation": "LEAST"
+   },
+   "topic": "Periodic trends",
+   "numbers": 0
+  },
+  {
+   "label": "6",
+   "type": "multiple_choice",
+   "calc": true,
+   "points": 3.0,
+   "stem": "A reaction releases 2.5 kJ of heat. How many joules is this?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "0.0025 J"
+    },
+    {
+     "letter": "B",
+     "text": "2.5 J"
+    },
+    {
+     "letter": "C",
+     "text": "250 J"
+    },
+    {
+     "letter": "D",
+     "text": "2500 J"
+    }
+   ],
+   "traps": {
+    "unit_scale": "kJ vs J"
+   },
+   "topic": "Thermochemistry",
+   "numbers": 1
+  },
+  {
+   "label": "7",
+   "type": "multiple_choice",
+   "calc": false,
+   "points": 3.0,
+   "stem": "Which of the following is the BEST explanation for why ice floats on liquid water?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Ice is less dense than liquid water because hydrogen bonds hold the molecules in an open lattice."
+    },
+    {
+     "letter": "B",
+     "text": "Ice is less dense than liquid water because hydrogen bonds hold the molecules in a closed lattice."
+    },
+    {
+     "letter": "C",
+     "text": "Ice has more mass than the same volume of liquid water."
+    },
+    {
+     "letter": "D",
+     "text": "Water molecules in ice stop moving completely."
+    }
+   ],
+   "traps": {
+    "absolute": "'completely' (option D)",
+    "near_duplicate": "options A and B are 96% alike",
+    "judgment": "BEST"
+   },
+   "topic": "Intermolecular forces",
+   "numbers": 0
+  },
+  {
+   "label": "8",
+   "type": "multiple_choice",
+   "calc": true,
+   "points": 3.0,
+   "stem": "A gas occupies 500 mL at 1.00 atm. What volume does it occupy at 2.00 atm if the temperature does not change?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "250 mL"
+    },
+    {
+     "letter": "B",
+     "text": "0.250 L"
+    },
+    {
+     "letter": "C",
+     "text": "1000 mL"
+    },
+    {
+     "letter": "D",
+     "text": "Both A and B"
+    }
+   ],
+   "traps": {
+    "above_options": "D) Both A and B",
+    "unit_scale": "mL vs L",
+    "multi_step": "3 numbers given"
+   },
+   "topic": "Gas laws",
+   "numbers": 3
+  },
+  {
+   "label": "9",
+   "type": "multiple_choice",
+   "calc": false,
+   "points": 3.0,
+   "stem": "Which of the following is NOT true of an exothermic reaction?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "It releases heat to the surroundings."
+    },
+    {
+     "letter": "B",
+     "text": "Its enthalpy change is negative."
+    },
+    {
+     "letter": "C",
+     "text": "It does not absorb heat from the surroundings overall."
+    },
+    {
+     "letter": "D",
+     "text": "Its products have more energy than its reactants."
+    }
+   ],
+   "traps": {
+    "negation": "NOT",
+    "double_negative": "NOT in the question + 'not' in option C"
+   },
+   "topic": "Thermochemistry",
+   "numbers": 0
+  },
+  {
+   "label": "10",
+   "type": "multiple_choice",
+   "calc": true,
+   "points": 3.0,
+   "stem": "A compound is 40% carbon by mass. What mass of carbon is in 25.0 g of the compound?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "10.0 g"
+    },
+    {
+     "letter": "B",
+     "text": "1000 g"
+    },
+    {
+     "letter": "C",
+     "text": "0.40 g"
+    },
+    {
+     "letter": "D",
+     "text": "62.5 g"
+    }
+   ],
+   "traps": {
+    "unit_scale": "percent vs decimal (40% vs 0.4)"
+   },
+   "topic": "Moles and molar mass",
+   "numbers": 2
+  },
+  {
+   "label": "11",
+   "type": "multiple_choice",
+   "calc": false,
+   "points": 3.0,
+   "stem": "Which solution has the highest concentration of hydrogen ions?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "pH 2"
+    },
+    {
+     "letter": "B",
+     "text": "pH 5"
+    },
+    {
+     "letter": "C",
+     "text": "pH 7"
+    },
+    {
+     "letter": "D",
+     "text": "pH 12"
+    }
+   ],
+   "traps": {},
+   "topic": "Acids and bases",
+   "numbers": 0
+  },
+  {
+   "label": "12",
+   "type": "multiple_choice",
+   "calc": false,
+   "points": 3.0,
+   "stem": "Which element is most likely to form an ionic bond with sodium?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "chlorine"
+    },
+    {
+     "letter": "B",
+     "text": "neon"
+    },
+    {
+     "letter": "C",
+     "text": "carbon"
+    },
+    {
+     "letter": "D",
+     "text": "sodium"
+    }
+   ],
+   "traps": {
+    "judgment": "most likely"
+   },
+   "topic": "Chemical bonding",
+   "numbers": 0
+  },
+  {
+   "label": "13",
+   "type": "multiple_choice",
+   "calc": false,
+   "points": 3.0,
+   "stem": "Which of the following is an example of a chemical change?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Ice melting"
+    },
+    {
+     "letter": "B",
+     "text": "Sugar dissolving in water"
+    },
+    {
+     "letter": "C",
+     "text": "Iron rusting"
+    },
+    {
+     "letter": "D",
+     "text": "None of the above"
+    }
+   ],
+   "traps": {
+    "above_options": "D) None of the above"
+   },
+   "topic": "Physical vs chemical changes",
+   "numbers": 0
+  },
+  {
+   "label": "14",
+   "type": "multiple_choice",
+   "calc": true,
+   "points": 3.0,
+   "stem": "How many moles of NaCl are in 250 mL of a 2.00 M NaCl solution?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "0.500 mol"
+    },
+    {
+     "letter": "B",
+     "text": "8.00 mol"
+    },
+    {
+     "letter": "C",
+     "text": "500 mol"
+    },
+    {
+     "letter": "D",
+     "text": "0.125 mol"
+    }
+   ],
+   "traps": {
+    "unit_scale": "mL vs M (mol per L)"
+   },
+   "topic": "Solutions and molarity",
+   "numbers": 2
+  },
+  {
+   "label": "15",
+   "type": "calculation",
+   "calc": true,
+   "points": 6.0,
+   "stem": "How many grams of CO2 are produced when 16.0 g of CH4 burns completely in excess oxygen? CH4 + 2 O2 -> CO2 + 2 H2O. Molar masses: CH4 16.0 g/mol, CO2 44.0 g/mol.",
+   "traps": {
+    "multi_step": "3 numbers given"
+   },
+   "topic": "Stoichiometry",
+   "numbers": 3
+  },
+  {
+   "label": "16",
+   "type": "calculation",
+   "calc": true,
+   "points": 6.0,
+   "stem": "10.0 g of H2 reacts with 64.0 g of O2: 2 H2 + O2 -> 2 H2O. Which reactant is limiting, and what is the theoretical yield of water in grams?",
+   "traps": {
+    "multi_step": "2 numbers given, 'limiting'"
+   },
+   "topic": "Limiting reagent and percent yield",
+   "numbers": 2
+  },
+  {
+   "label": "17",
+   "type": "calculation",
+   "calc": true,
+   "points": 5.0,
+   "stem": "A 50.0 g sample of water in a 120 g glass beaker is heated from 20.0 °C to 45.0 °C on a day when the room is 22 °C. How much heat, in kJ, did the water absorb? (c of water = 4.18 J/g·°C)",
+   "traps": {
+    "multi_step": "6 numbers given",
+    "extra_info": "6 numbers for 3 kinds of quantity (20.0 °C, 45.0 °C, 22 °C)"
+   },
+   "topic": "Thermochemistry",
+   "numbers": 6
+  },
+  {
+   "label": "18",
+   "type": "calculation",
+   "calc": true,
+   "points": 5.0,
+   "stem": "A balloon holds 2.00 L of helium at 25 °C. What volume will it have at 100 °C if the pressure stays constant?",
+   "traps": {
+    "unit_scale": "°C given, gas laws need kelvin",
+    "multi_step": "3 numbers given"
+   },
+   "topic": "Gas laws",
+   "numbers": 3
+  },
+  {
+   "label": "19",
+   "type": "calculation",
+   "calc": true,
+   "points": 6.0,
+   "stem": "Convert 350 ms to seconds, then express the answer in minutes.",
+   "traps": {
+    "unit_scale": "ms vs s vs min",
+    "multi_step": "1 numbers given, 'then'"
+   },
+   "topic": "Unit conversions and sig figs",
+   "numbers": 1
+  },
+  {
+   "label": "20",
+   "type": "calculation",
+   "calc": true,
+   "points": 5.0,
+   "stem": "A student collects 7.2 g of product when the theoretical yield is 9.0 g. What is the percent yield? Give your answer as a percent, not a decimal.",
+   "traps": {
+    "unit_scale": "percent vs decimal"
+   },
+   "topic": "Limiting reagent and percent yield",
+   "numbers": 2
+  }
+ ],
+ "warnings": []
+}

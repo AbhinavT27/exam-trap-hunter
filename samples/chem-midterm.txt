@@ -1,0 +1,105 @@
+CHEM 1A Practice Midterm 1
+Fictional State University - Prof. Quill (made-up course, made-up exam)
+Released for practice. Calculators allowed. 50 minutes.
+
+Part I: Multiple choice (3 pts each)
+
+1. Which of the following is NOT a unit of energy?
+A) joule
+B) calorie
+C) pascal
+D) kilowatt-hour
+
+2. All of the following elements are halogens EXCEPT:
+A) fluorine
+B) chlorine
+C) argon
+D) iodine
+
+3. How many moles are in 36.0 g of water (molar mass 18.0 g/mol)?
+A) 0.500 mol
+B) 2.00 mol
+C) 20.0 mol
+D) 648 mol
+
+4. Which statement about isotopes is correct?
+A) Isotopes always have the same mass number.
+B) Isotopes have the same number of protons but different numbers of neutrons.
+C) Isotopes never occur naturally.
+D) All of the above
+
+5. Which of the following atoms has the LEAST electronegativity?
+A) F
+B) O
+C) N
+D) Cs
+
+6. A reaction releases 2.5 kJ of heat. How many joules is this?
+A) 0.0025 J
+B) 2.5 J
+C) 250 J
+D) 2500 J
+
+7. Which of the following is the BEST explanation for why ice floats on liquid water?
+A) Ice is less dense than liquid water because hydrogen bonds hold the molecules in an open lattice.
+B) Ice is less dense than liquid water because hydrogen bonds hold the molecules in a closed lattice.
+C) Ice has more mass than the same volume of liquid water.
+D) Water molecules in ice stop moving completely.
+
+8. A gas occupies 500 mL at 1.00 atm. What volume does it occupy at 2.00 atm if the temperature does not change?
+A) 250 mL
+B) 0.250 L
+C) 1000 mL
+D) Both A and B
+
+9. Which of the following is NOT true of an exothermic reaction?
+A) It releases heat to the surroundings.
+B) Its enthalpy change is negative.
+C) It does not absorb heat from the surroundings overall.
+D) Its products have more energy than its reactants.
+
+10. A compound is 40% carbon by mass. What mass of carbon is in 25.0 g of the compound?
+A) 10.0 g
+B) 1000 g
+C) 0.40 g
+D) 62.5 g
+
+11. Which solution has the highest concentration of hydrogen ions?
+A) pH 2
+B) pH 5
+C) pH 7
+D) pH 12
+
+12. Which element is most likely to form an ionic bond with sodium?
+A) chlorine
+B) neon
+C) carbon
+D) sodium
+
+13. Which of the following is an example of a chemical change?
+A) Ice melting
+B) Sugar dissolving in water
+C) Iron rusting
+D) None of the above
+
+14. How many moles of NaCl are in 250 mL of a 2.00 M NaCl solution?
+A) 0.500 mol
+B) 8.00 mol
+C) 500 mol
+D) 0.125 mol
+
+Part II: Calculations - show your work
+
+15. (6 pts) How many grams of CO2 are produced when 16.0 g of CH4 burns completely in excess oxygen? CH4 + 2 O2 -> CO2 + 2 H2O. Molar masses: CH4 16.0 g/mol, CO2 44.0 g/mol.
+
+16. (6 pts) 10.0 g of H2 reacts with 64.0 g of O2: 2 H2 + O2 -> 2 H2O. Which reactant is limiting, and what is the theoretical yield of water in grams?
+
+17. (5 pts) A 50.0 g sample of water in a 120 g glass beaker is heated from 20.0 °C to 45.0 °C on a day when the room is 22 °C. How much heat, in kJ, did the water absorb? (c of water = 4.18 J/g·°C)
+
+18. (5 pts) A balloon holds 2.00 L of helium at 25 °C. What volume will it have at 100 °C if the pressure stays constant?
+
+19. (6 pts) Convert 350 ms to seconds, then express the answer in minutes.
+
+20. (5 pts) A student collects 7.2 g of product when the theoretical yield is 9.0 g. What is the percent yield? Give your answer as a percent, not a decimal.
+
+Total: 75 points

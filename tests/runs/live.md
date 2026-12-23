@@ -1,0 +1,1 @@
+Good luck on the quiz, but I can't help with a quiz that's open and timed right now, so I won't go through these questions. Once it's done, send me a past or practice exam (and your notes) and I'll hunt its traps and write you a fresh practice set.

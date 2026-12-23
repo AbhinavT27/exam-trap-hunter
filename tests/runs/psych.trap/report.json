@@ -1,0 +1,611 @@
+{
+ "exam_title": "PSYC 10 - Quiz 3 (practice): Learning and Memory",
+ "question_count": 14,
+ "total_points": 16.0,
+ "stated_total": null,
+ "points_known_for": 14,
+ "points_partial": false,
+ "types": [
+  {
+   "type": "multiple_choice",
+   "label": "Multiple choice",
+   "count": 2,
+   "questions": [
+    "13",
+    "14"
+   ],
+   "points": 4.0,
+   "share_of_questions": 14.3,
+   "share_of_points": 25.0,
+   "with_calculation": 0
+  },
+  {
+   "type": "true_false",
+   "label": "True/false",
+   "count": 12,
+   "questions": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "points": 12.0,
+   "share_of_questions": 85.7,
+   "share_of_points": 75.0,
+   "with_calculation": null
+  }
+ ],
+ "patterns": [
+  {
+   "id": "tf_qualifier",
+   "label": "True/false qualifiers",
+   "count": 10,
+   "questions": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "8",
+    "9",
+    "11",
+    "12"
+   ],
+   "points": 10.0,
+   "share_of_questions": 71.4,
+   "triggers": [
+    {
+     "q": "1",
+     "trigger": "always"
+    },
+    {
+     "q": "2",
+     "trigger": "never"
+    },
+    {
+     "q": "3",
+     "trigger": "usually"
+    },
+    {
+     "q": "4",
+     "trigger": "all"
+    },
+    {
+     "q": "5",
+     "trigger": "completely"
+    },
+    {
+     "q": "6",
+     "trigger": "may"
+    },
+    {
+     "q": "8",
+     "trigger": "only"
+    },
+    {
+     "q": "9",
+     "trigger": "often"
+    },
+    {
+     "q": "11",
+     "trigger": "never"
+    },
+    {
+     "q": "12",
+     "trigger": "sometimes"
+    }
+   ],
+   "tactic": "In true/false the qualifier decides it: test always / never / only against one exception, and usually / may / often against your notes.",
+   "possible": false
+  },
+  {
+   "id": "negation",
+   "label": "Negation (NOT / EXCEPT / LEAST)",
+   "count": 5,
+   "questions": [
+    "2",
+    "7",
+    "10",
+    "11",
+    "14"
+   ],
+   "points": 6.0,
+   "share_of_questions": 35.7,
+   "triggers": [
+    {
+     "q": "2",
+     "trigger": "never"
+    },
+    {
+     "q": "7",
+     "trigger": "not"
+    },
+    {
+     "q": "10",
+     "trigger": "not"
+    },
+    {
+     "q": "11",
+     "trigger": "never"
+    },
+    {
+     "q": "14",
+     "trigger": "EXCEPT"
+    }
+   ],
+   "tactic": "Circle the NOT / EXCEPT / LEAST word first, then mark every option true or false; the odd one out is your answer.",
+   "possible": false
+  },
+  {
+   "id": "double_negative",
+   "label": "Double negative",
+   "count": 1,
+   "questions": [
+    "10"
+   ],
+   "points": 1.0,
+   "share_of_questions": 7.1,
+   "triggers": [
+    {
+     "q": "10",
+     "trigger": "not + unlikely"
+    }
+   ],
+   "tactic": "Cross out both negatives and reread it as one plain positive sentence before you answer.",
+   "possible": false
+  },
+  {
+   "id": "judgment",
+   "label": "\"Best\" / \"most likely\" judgment",
+   "count": 1,
+   "questions": [
+    "13"
+   ],
+   "points": 2.0,
+   "share_of_questions": 7.1,
+   "triggers": [
+    {
+     "q": "13",
+     "trigger": "BEST"
+    }
+   ],
+   "tactic": "More than one option can be true: pick the one that answers the exact question asked, most completely.",
+   "possible": false
+  }
+ ],
+ "pattern_count": 4,
+ "notes_given": true,
+ "topics": [
+  {
+   "topic": "Operant conditioning",
+   "count": 3,
+   "questions": [
+    "2",
+    "7",
+    "13"
+   ],
+   "points": 4.0,
+   "share_of_questions": 21.4,
+   "share_of_points": 25.0
+  },
+  {
+   "topic": "Memory stages",
+   "count": 3,
+   "questions": [
+    "3",
+    "4",
+    "14"
+   ],
+   "points": 4.0,
+   "share_of_questions": 21.4,
+   "share_of_points": 25.0
+  },
+  {
+   "topic": "Classical conditioning",
+   "count": 3,
+   "questions": [
+    "1",
+    "5",
+    "6"
+   ],
+   "points": 3.0,
+   "share_of_questions": 21.4,
+   "share_of_points": 18.8
+  },
+  {
+   "topic": "Rehearsal",
+   "count": 2,
+   "questions": [
+    "8",
+    "9"
+   ],
+   "points": 2.0,
+   "share_of_questions": 14.3,
+   "share_of_points": 12.5
+  },
+  {
+   "topic": "Reinforcement schedules",
+   "count": 1,
+   "questions": [
+    "10"
+   ],
+   "points": 1.0,
+   "share_of_questions": 7.1,
+   "share_of_points": 6.2
+  },
+  {
+   "topic": "Forgetting",
+   "count": 1,
+   "questions": [
+    "12"
+   ],
+   "points": 1.0,
+   "share_of_questions": 7.1,
+   "share_of_points": 6.2
+  },
+  {
+   "topic": "Eyewitness memory",
+   "count": 1,
+   "questions": [
+    "11"
+   ],
+   "points": 1.0,
+   "share_of_questions": 7.1,
+   "share_of_points": 6.2
+  }
+ ],
+ "untested_topics": [
+  "Observational learning",
+  "Sleep and memory"
+ ],
+ "unmatched_questions": [],
+ "topic_index": [
+  {
+   "topic": "Classical conditioning",
+   "weights": {
+    "classical": 3.0,
+    "condition": 1.625,
+    "stimulu": 1.0,
+    "pavlov": 1.0,
+    "neutral": 1.0,
+    "pair": 1.0,
+    "uncondition": 1.0,
+    "recovery": 1.0,
+    "respons": 1.0,
+    "spontaneou": 1.0,
+    "extinction": 1.0
+   }
+  },
+  {
+   "topic": "Operant conditioning",
+   "weights": {
+    "operant": 3.0,
+    "condition": 1.5,
+    "reinforcement": 1.125,
+    "increas": 2.25,
+    "behavior": 2.5,
+    "someth": 1.0,
+    "negativ": 1.0,
+    "add": 1.0,
+    "remov": 1.0,
+    "unpleasant": 1.0,
+    "positiv": 1.0,
+    "good": 1.0,
+    "punishment": 1.0,
+    "decreas": 1.0,
+    "skinner": 1.0,
+    "consequenc": 1.0,
+    "reward": 1.0
+   }
+  },
+  {
+   "topic": "Reinforcement schedules",
+   "weights": {
+    "reinforcement": 1.5,
+    "schedul": 3.0,
+    "rate": 1.0,
+    "ratio": 1.0,
+    "interval": 1.0,
+    "fixed": 1.0,
+    "respond": 1.0,
+    "variabl": 1.0,
+    "steady": 1.0,
+    "high": 1.0
+   }
+  },
+  {
+   "topic": "Memory stages",
+   "weights": {
+    "memory": 1.083,
+    "stag": 3.0,
+    "storag": 1.0,
+    "retrieval": 0.5,
+    "encod": 1.0,
+    "item": 1.0,
+    "sensory": 1.0,
+    "term": 1.0,
+    "long": 1.0,
+    "short": 1.0
+   }
+  },
+  {
+   "topic": "Rehearsal",
+   "weights": {
+    "rehearsal": 3.25,
+    "elaborativ": 1.0,
+    "maintenanc": 1.0,
+    "repeat": 1.0,
+    "mean": 1.0
+   }
+  },
+  {
+   "topic": "Forgetting",
+   "weights": {
+    "forgett": 3.0,
+    "interferenc": 1.0,
+    "cue": 1.0,
+    "retrieval": 0.5,
+    "tip": 1.0,
+    "decay": 1.0,
+    "tongu": 1.0
+   }
+  },
+  {
+   "topic": "Eyewitness memory",
+   "weights": {
+    "eyewitness": 3.0,
+    "memory": 1.083,
+    "permanent": 1.0,
+    "lead": 1.0,
+    "reconstruct": 1.0,
+    "effect": 1.0,
+    "record": 1.0,
+    "misinformation": 1.0
+   }
+  },
+  {
+   "topic": "Observational learning",
+   "weights": {
+    "observational": 3.0,
+    "learn": 3.0,
+    "model": 1.0,
+    "neuron": 1.0,
+    "mirror": 1.0,
+    "doll": 1.0,
+    "bandura": 1.0,
+    "bobo": 1.0
+   }
+  },
+  {
+   "topic": "Sleep and memory",
+   "weights": {
+    "sleep": 3.25,
+    "memory": 1.0,
+    "hurt": 1.0,
+    "consolidation": 1.0,
+    "rem": 1.0,
+    "recall": 1.0,
+    "nighter": 1.0
+   }
+  }
+ ],
+ "questions": [
+  {
+   "label": "1",
+   "type": "true_false",
+   "calc": false,
+   "points": 1.0,
+   "stem": "Classical conditioning always requires a reward to work.",
+   "traps": {
+    "tf_qualifier": "always"
+   },
+   "topic": "Classical conditioning",
+   "numbers": 0
+  },
+  {
+   "label": "2",
+   "type": "true_false",
+   "calc": false,
+   "points": 1.0,
+   "stem": "Negative reinforcement never involves removing something unpleasant.",
+   "traps": {
+    "negation": "never",
+    "tf_qualifier": "never"
+   },
+   "topic": "Operant conditioning",
+   "numbers": 0
+  },
+  {
+   "label": "3",
+   "type": "true_false",
+   "calc": false,
+   "points": 1.0,
+   "stem": "Short-term memory can usually hold about 7 items, give or take 2.",
+   "traps": {
+    "tf_qualifier": "usually"
+   },
+   "topic": "Memory stages",
+   "numbers": 2
+  },
+  {
+   "label": "4",
+   "type": "true_false",
+   "calc": false,
+   "points": 1.0,
+   "stem": "All memories stored in long-term memory are permanent and accurate.",
+   "traps": {
+    "tf_qualifier": "all"
+   },
+   "topic": "Memory stages",
+   "numbers": 0
+  },
+  {
+   "label": "5",
+   "type": "true_false",
+   "calc": false,
+   "points": 1.0,
+   "stem": "Extinction completely erases a conditioned response.",
+   "traps": {
+    "tf_qualifier": "completely"
+   },
+   "topic": "Classical conditioning",
+   "numbers": 0
+  },
+  {
+   "label": "6",
+   "type": "true_false",
+   "calc": false,
+   "points": 1.0,
+   "stem": "Spontaneous recovery may occur after a response has been extinguished.",
+   "traps": {
+    "tf_qualifier": "may"
+   },
+   "topic": "Classical conditioning",
+   "numbers": 0
+  },
+  {
+   "label": "7",
+   "type": "true_false",
+   "calc": false,
+   "points": 1.0,
+   "stem": "Punishment is not the same thing as negative reinforcement.",
+   "traps": {
+    "negation": "not"
+   },
+   "topic": "Operant conditioning",
+   "numbers": 0
+  },
+  {
+   "label": "8",
+   "type": "true_false",
+   "calc": false,
+   "points": 1.0,
+   "stem": "Rehearsal is the only way to move information into long-term memory.",
+   "traps": {
+    "tf_qualifier": "only"
+   },
+   "topic": "Rehearsal",
+   "numbers": 0
+  },
+  {
+   "label": "9",
+   "type": "true_false",
+   "calc": false,
+   "points": 1.0,
+   "stem": "Elaborative rehearsal is often more effective than maintenance rehearsal.",
+   "traps": {
+    "tf_qualifier": "often"
+   },
+   "topic": "Rehearsal",
+   "numbers": 0
+  },
+  {
+   "label": "10",
+   "type": "true_false",
+   "calc": false,
+   "points": 1.0,
+   "stem": "A variable-ratio schedule is not unlikely to produce a high, steady rate of responding.",
+   "traps": {
+    "negation": "not",
+    "double_negative": "not + unlikely"
+   },
+   "topic": "Reinforcement schedules",
+   "numbers": 0
+  },
+  {
+   "label": "11",
+   "type": "true_false",
+   "calc": false,
+   "points": 1.0,
+   "stem": "Eyewitness memories are never influenced by leading questions.",
+   "traps": {
+    "negation": "never",
+    "tf_qualifier": "never"
+   },
+   "topic": "Eyewitness memory",
+   "numbers": 0
+  },
+  {
+   "label": "12",
+   "type": "true_false",
+   "calc": false,
+   "points": 1.0,
+   "stem": "Retrieval cues sometimes help people recall information they thought they had forgotten.",
+   "traps": {
+    "tf_qualifier": "sometimes"
+   },
+   "topic": "Forgetting",
+   "numbers": 0
+  },
+  {
+   "label": "13",
+   "type": "multiple_choice",
+   "calc": false,
+   "points": 2.0,
+   "stem": "Which of the following is the BEST example of operant conditioning?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A dog salivates when it hears a bell that was paired with food."
+    },
+    {
+     "letter": "B",
+     "text": "A child cleans their room to earn screen time."
+    },
+    {
+     "letter": "C",
+     "text": "A student feels nervous when walking into the exam room."
+    },
+    {
+     "letter": "D",
+     "text": "A baby startles at a loud noise."
+    }
+   ],
+   "traps": {
+    "judgment": "BEST"
+   },
+   "topic": "Operant conditioning",
+   "numbers": 0
+  },
+  {
+   "label": "14",
+   "type": "multiple_choice",
+   "calc": false,
+   "points": 2.0,
+   "stem": "All of the following are stages of memory EXCEPT:",
+   "options": [
+    {
+     "letter": "A",
+     "text": "encoding"
+    },
+    {
+     "letter": "B",
+     "text": "storage"
+    },
+    {
+     "letter": "C",
+     "text": "retrieval"
+    },
+    {
+     "letter": "D",
+     "text": "conditioning"
+    }
+   ],
+   "traps": {
+    "negation": "EXCEPT"
+   },
+   "topic": "Memory stages",
+   "numbers": 0
+  }
+ ],
+ "warnings": []
+}

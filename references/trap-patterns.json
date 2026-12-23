@@ -1,0 +1,65 @@
+{
+  "_about": "Trap patterns Exam Trap Hunter looks for. label = how the reply names it, aliases = words that identify it in a reply, tactic = the one-line way to beat it. Order = tie-break order in the report.",
+  "patterns": {
+    "negation": {
+      "label": "Negation (NOT / EXCEPT / LEAST)",
+      "aliases": ["negation", "except", "not/except"],
+      "tactic": "Circle the NOT / EXCEPT / LEAST word first, then mark every option true or false; the odd one out is your answer."
+    },
+    "double_negative": {
+      "label": "Double negative",
+      "aliases": ["double negative", "double-negative"],
+      "tactic": "Cross out both negatives and reread it as one plain positive sentence before you answer."
+    },
+    "absolute": {
+      "label": "Absolute words (always / never / only)",
+      "aliases": ["absolute"],
+      "tactic": "An absolute word makes a statement easy to break: look for one counterexample from your notes before you pick it."
+    },
+    "tf_qualifier": {
+      "label": "True/false qualifiers",
+      "aliases": ["qualifier"],
+      "tactic": "In true/false the qualifier decides it: test always / never / only against one exception, and usually / may / often against your notes."
+    },
+    "above_options": {
+      "label": "All / none of the above",
+      "aliases": ["of the above", "above option", "both a and b"],
+      "tactic": "Check two options yourself: two true means 'all of the above' is live, one false means it is dead."
+    },
+    "near_duplicate": {
+      "label": "Look-alike options",
+      "aliases": ["look-alike", "lookalike", "near-duplicate", "near duplicate"],
+      "tactic": "Read look-alike options word by word and underline the one word that differs; that word is the real question."
+    },
+    "unit_scale": {
+      "label": "Unit / scale trap",
+      "aliases": ["unit", "scale"],
+      "tactic": "Write the unit next to every number and convert everything to one unit before you calculate; options that differ by a power of ten are bait."
+    },
+    "multi_step": {
+      "label": "Multi-step calculation",
+      "aliases": ["multi-step", "multistep", "multi step"],
+      "tactic": "Write the chain first (for example g -> mol -> mol -> g), then one step per line; partial credit lives in the steps."
+    },
+    "judgment": {
+      "label": "\"Best\" / \"most likely\" judgment",
+      "aliases": ["best", "most likely", "judgment", "judgement"],
+      "tactic": "More than one option can be true: pick the one that answers the exact question asked, most completely."
+    },
+    "extra_info": {
+      "label": "Extra numbers (possible distractors)",
+      "aliases": ["extra number", "extra info", "distractor"],
+      "tactic": "Before you calculate, write what the question asks for and cross out any number you won't use."
+    }
+  },
+  "words": {
+    "negation_strong": ["EXCEPT", "LEAST", "NOT", "FALSE", "INCORRECT"],
+    "negation_stem": ["except", "least", "incorrect", "untrue", "false", "inaccurate"],
+    "negation_tokens": ["not", "no", "never", "none", "neither", "nor", "without", "cannot", "untrue", "incorrect", "impossible", "unlikely", "inaccurate", "invalid", "isn't", "aren't", "doesn't", "don't", "won't", "can't", "wasn't", "weren't", "didn't", "shouldn't", "wouldn't", "couldn't"],
+    "absolutes": ["always", "never", "all", "none", "only", "every", "must", "completely", "entirely", "totally", "cannot", "impossible", "guarantees", "invariably"],
+    "hedges": ["usually", "often", "sometimes", "may", "might", "generally", "rarely", "seldom", "most", "some", "frequently", "typically", "occasionally", "tends"],
+    "judgment": ["best", "most likely", "most appropriate", "most accurate", "most accurately", "most reasonable", "primarily", "main reason", "strongest", "best describes", "best explains", "least likely", "most important", "most effective"],
+    "calc_verbs": ["calculate", "compute", "how many", "how much", "determine", "convert", "express", "find the", "what is the value", "what mass", "what volume", "what pressure", "what temperature", "percent yield", "elasticity", "what is the"],
+    "step_words": ["then", "after that", "limiting", "remaining", "first", "net", "overall", "and then"]
+  }
+}

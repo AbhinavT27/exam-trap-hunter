@@ -1,0 +1,31 @@
+PSYC 10 - Quiz 3 (practice): Learning and Memory
+Made-up quiz for a made-up course.
+
+True or False (1 pt each). Write T or F.
+
+1. Classical conditioning always requires a reward to work.
+2. Negative reinforcement never involves removing something unpleasant.
+3. Short-term memory can usually hold about 7 items, give or take 2.
+4. All memories stored in long-term memory are permanent and accurate.
+5. Extinction completely erases a conditioned response.
+6. Spontaneous recovery may occur after a response has been extinguished.
+7. Punishment is not the same thing as negative reinforcement.
+8. Rehearsal is the only way to move information into long-term memory.
+9. Elaborative rehearsal is often more effective than maintenance rehearsal.
+10. A variable-ratio schedule is not unlikely to produce a high, steady rate of responding.
+11. Eyewitness memories are never influenced by leading questions.
+12. Retrieval cues sometimes help people recall information they thought they had forgotten.
+
+Multiple choice (2 pts each)
+
+13. Which of the following is the BEST example of operant conditioning?
+a. A dog salivates when it hears a bell that was paired with food.
+b. A child cleans their room to earn screen time.
+c. A student feels nervous when walking into the exam room.
+d. A baby startles at a loud noise.
+
+14. All of the following are stages of memory EXCEPT:
+a. encoding
+b. storage
+c. retrieval
+d. conditioning
